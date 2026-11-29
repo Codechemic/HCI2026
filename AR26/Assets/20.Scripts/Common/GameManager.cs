@@ -4,17 +4,17 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     public GameObject spherePrefab;
-
     public TextMeshProUGUI messageText;
     public Camera arCamera;
+
     public bool isDrawing = false;
     Vector3 prevPosition = new Vector3(0, 0, 0);
-    
+
     public static GameManager instance
     {
         get
         {
-            if(m_instance == null)
+            if (m_instance == null)
             {
                 m_instance = FindAnyObjectByType<GameManager>();
             }
