@@ -15,25 +15,18 @@ public class DrawLines : MonoBehaviour
     bool isStarting = false;
     int lineCount = -1;
 
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
         arPlaneManager = GetComponent<ARPlaneManager>();
-        arPlaneManager.trackablesChanged.AddListener(PlaneChanged);
+        arPlaneManager.planesChanged += PlaneChanged;
     }
 
-    void PlaneChanged(ARTrackablesChangedEventArgs<ARPlane> args)
+    void PlaneChanged(ARPlanesChangedEventArgs args)
     {
         if (!initialized)
         {
             initialized = true;
-        }
-    }
-
-    void OnDestroy()
-    {
-        if (arPlaneManager != null)
-        {
-            arPlaneManager.trackablesChanged.RemoveListener(PlaneChanged);
         }
     }
 
@@ -45,6 +38,7 @@ public class DrawLines : MonoBehaviour
         if (canDraw) isStarting = true;
     }
 
+    // Update is called once per frame
     void Update()
     {
         DrawLine();
